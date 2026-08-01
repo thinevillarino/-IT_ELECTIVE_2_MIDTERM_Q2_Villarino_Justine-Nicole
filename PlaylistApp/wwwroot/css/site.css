@@ -1,0 +1,93 @@
+/* ======= Background ======= */
+body {
+    background: linear-gradient(135deg, #eaf6ff, #d6ecff, #ffffff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+
+.navbar {
+    background-color: #4da6ff !important;
+}
+
+    .navbar .navbar-brand,
+    .navbar .nav-link {
+        color: white !important;
+        font-weight: 500;
+    }
+
+        .navbar .nav-link:hover {
+            color: #eaf6ff !important;
+        }
+.card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: #4da6ff;
+    border-color: #4da6ff;
+}
+
+    .btn-primary:hover {
+        background-color: #3399ff;
+        border-color: #3399ff;
+    }
+
+.btn-success {
+    background-color: #66b3ff;
+    border-color: #66b3ff;
+}
+
+    .btn-success:hover {
+        background-color: #4da6ff;
+        border-color: #4da6ff;
+    }
+
+.btn-danger {
+    background-color: #ff6666;
+    border-color: #ff6666;
+}
+
+    .btn-danger:hover {
+        background-color: #ff4d4d;
+    }
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #b3d9ff;
+}
+
+    .form-control:focus {
+        border-color: #4da6ff;
+        box-shadow: 0 0 6px rgba(77, 166, 255, 0.3);
+    }
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .table thead {
+        background-color: #4da6ff;
+        color: white;
+    }
+
+    .table tbody tr:hover {
+        background-color: #eef7ff;
+    }
+
+a {
+    color: #3399ff;
+    text-decoration: none;
+}
+
+    a:hover {
+        color: #0066cc;
+    }
+
+
+h1, h2, h3, h4, h5 {
+    color: #2c3e50;
+}

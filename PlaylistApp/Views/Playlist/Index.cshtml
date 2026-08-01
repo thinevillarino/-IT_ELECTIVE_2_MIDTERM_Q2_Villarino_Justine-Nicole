@@ -1,0 +1,45 @@
+﻿@model List<PlaylistApp.Models.Entities.Playlist>
+
+@{
+    ViewData["Title"] = "Playlist List";
+}
+
+<h2>Playlist List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Create New Playlist
+    </a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Playlist Title</th>
+            <th>Creator</th>
+            <th>Tracks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var playlist in Model)
+        {
+            <tr>
+                <td>@playlist.Title</td>
+                <td>@playlist.CreatorName</td>
+                <td>
+                    @foreach (var video in playlist.Videos)
+                    {
+                        <div>
+                            <a href="@video.YouTubeUrl" target="_blank">
+                                @video.YouTubeUrl
+                            </a>
+                            <br />
+                            <small>@video.TrackNote</small>
+                        </div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

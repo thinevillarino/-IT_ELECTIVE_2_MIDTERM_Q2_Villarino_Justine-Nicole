@@ -1,0 +1,19 @@
+﻿@model PlaylistApp.Models.DTOs.LoginDto
+
+<form asp-action="Login" method="post">
+
+    <label>Username</label>
+    <input asp-for="Username" />
+
+    <br /><br />
+
+    <label>Password</label>
+    <input asp-for="Password" type="password" />
+
+    <br /><br />
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
