@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PlaylistApp.Data;
 using PlaylistApp.Filters;
 using PlaylistApp.Models.DTOs;
 using PlaylistApp.Models.Entities;
+using PlaylistApp.Data;
 
 namespace PlaylistApp.Controllers
 {
@@ -21,7 +21,7 @@ namespace PlaylistApp.Controllers
         {
             var dto = new CreatePlaylistDto();
             dto.Videos.Add(new CreateVideoDto());
-
+          
             return View(dto);
         }
 
@@ -53,19 +53,20 @@ namespace PlaylistApp.Controllers
                 return View("Create", dto);
             }
 
-            Playlist playlist = new Playlist();
-
-            playlist.Title = dto.Title;
-            playlist.CreatorName = HttpContext.Session.GetString("UserSession") ?? "Anonymous";
-
-            foreach (var video in dto.Videos)
+            var playlist = new Playlist
             {
-                if (!string.IsNullOrWhiteSpace(video.YouTubeUrl))
+                Title = dto.Title,
+                CreatorName = HttpContext.Session.GetString("UserSession") ?? "Anonymous"
+            };
+
+            foreach (var v in dto.Videos)
+            {
+                if (!string.IsNullOrWhiteSpace(v.YouTubeUrl))
                 {
                     playlist.Videos.Add(new VideoItem
                     {
-                        YouTubeUrl = video.YouTubeUrl,
-                        TrackNote = video.TrackNote
+                        YouTubeUrl = v.YouTubeUrl,
+                        TrackNote = v.TrackNote
                     });
                 }
             }
