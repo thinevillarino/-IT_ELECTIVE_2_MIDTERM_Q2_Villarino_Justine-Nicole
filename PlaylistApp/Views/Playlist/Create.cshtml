@@ -1,0 +1,75 @@
+﻿@model PlaylistApp.Models.DTOs.CreatePlaylistDto
+
+@{
+    ViewData["Title"] = "Create Playlist";
+}
+
+<h2>Create New Playlist</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Playlist Title</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <h4>Track List</h4>
+
+    @for (int i = 0; i < Model.Videos.Count; i++)
+    {
+        <div class="border p-3 mb-3">
+
+            <h5>Track @(i + 1)</h5>
+
+            <div class="mb-2">
+                <label>YouTube URL</label>
+                <input name="Videos[@i].YouTubeUrl"
+                       value="@Model.Videos[i].YouTubeUrl"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label>Track Note</label>
+                <input name="Videos[@i].TrackNote"
+                       value="@Model.Videos[i].TrackNote"
+                       class="form-control" />
+            </div>
+
+            @if (Model.Videos.Count > 1)
+            {
+                <button type="submit"
+                        asp-action="RemoveVideoRow"
+                        asp-route-index="@i"
+                        formnovalidate
+                        class="btn btn-danger">
+                    Remove
+                </button>
+            }
+
+        </div>
+    }
+
+    <button type="submit"
+            asp-action="AddVideoRow"
+            formnovalidate
+            class="btn btn-primary">
+        + Add Another Track
+    </button>
+
+    <br />
+    <br />
+
+    <button type="submit"
+            asp-action="Save"
+            class="btn btn-success">
+        Save Complete Playlist
+    </button>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
