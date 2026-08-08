@@ -1,0 +1,190 @@
+﻿@model IEnumerable<VehicleServiceMonitor.Models.ServiceJob>
+
+@{
+    ViewData["Title"] = "Service Monitoring";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div>
+        <h2>Service Monitoring Board</h2>
+
+        <p class="text-muted mb-0">
+            Monitor vehicles from check-in until release.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        + Vehicle Check-In
+    </a>
+
+</div>
+
+<form method="get" class="row mb-4">
+
+    <div class="col-md-9">
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               class="form-control"
+               placeholder="Search service number, customer, plate, make or model..." />
+    </div>
+
+    <div class="col-md-3">
+
+        <button type="submit"
+                class="btn btn-dark">
+            Search
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Clear
+        </a>
+
+    </div>
+
+</form>
+
+<div class="table-responsive">
+
+    <table class="table table-hover align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Service #</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Plate</th>
+                <th>Service</th>
+                <th>Bay</th>
+                <th>Check-In</th>
+                <th>Release</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var job in Model)
+            {
+                <tr>
+
+                    <td>
+                        <strong>@job.ServiceNumber</strong>
+                    </td>
+
+                    <td>
+                        @job.CustomerName
+                    </td>
+
+                    <td>
+                        @job.VehicleMake @job.VehicleModel
+                    </td>
+
+                    <td>
+                        @job.PlateNumber
+                    </td>
+
+                    <td>
+                        @job.ServiceType
+                    </td>
+
+                    <td>
+                        @job.ServiceBay
+                    </td>
+
+                    <td>
+                        @job.CheckInDateTime.ToString("MMM dd, hh:mm tt")
+                    </td>
+
+                    <td>
+                        @if (job.ActualReleaseDateTime.HasValue)
+                        {
+                            @job.ActualReleaseDateTime.Value.ToString("MMM dd, hh:mm tt")
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+
+                    <td>
+
+                        @if (job.Status == "Released")
+                        {
+                            <span class="badge bg-secondary">
+                                Released
+                            </span>
+                        }
+                        else if (job.Status == "Ready for Release")
+                        {
+                            <span class="badge bg-success">
+                                Ready for Release
+                            </span>
+                        }
+                        else if (job.Status == "In Service")
+                        {
+                            <span class="badge bg-primary">
+                                In Service
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Waiting
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Details"
+                           asp-route-id="@job.Id"
+                           class="btn btn-sm btn-outline-dark">
+                            Details
+                        </a>
+
+                        @if (job.Status != "Released")
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@job.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a asp-action="Release"
+                               asp-route-id="@job.Id"
+                               class="btn btn-sm btn-success">
+                                Release
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center border rounded p-5">
+
+        <h5>No service jobs yet.</h5>
+
+        <p class="text-muted">
+            Add the first vehicle to start monitoring.
+        </p>
+
+    </div>
+}

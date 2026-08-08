@@ -1,0 +1,131 @@
+﻿@model VehicleServiceMonitor.Models.ServiceJob
+
+@{
+    ViewData["Title"] = "Service Details";
+}
+
+<h2>Service Job Details</h2>
+
+<p class="text-muted">
+    @Model.ServiceNumber
+</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <h5>Customer Information</h5>
+
+                <p>
+                    <strong>Name:</strong>
+                    @Model.CustomerName
+                </p>
+
+                <p>
+                    <strong>Contact Number:</strong>
+                    @Model.ContactNumber
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Vehicle Information</h5>
+
+                <p>
+                    <strong>Vehicle:</strong>
+                    @Model.ModelYear @Model.VehicleMake @Model.VehicleModel
+                </p>
+
+                <p>
+                    <strong>Plate Number:</strong>
+                    @Model.PlateNumber
+                </p>
+
+                <p>
+                    <strong>Color:</strong>
+                    @Model.VehicleColor
+                </p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <p>
+            <strong>Service Type:</strong>
+            @Model.ServiceType
+        </p>
+
+        <p>
+            <strong>Service Bay:</strong>
+            @Model.ServiceBay
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            @Model.Status
+        </p>
+
+        <p>
+            <strong>Check-In:</strong>
+            @Model.CheckInDateTime.ToString("MMMM dd, yyyy hh:mm tt")
+        </p>
+
+        <p>
+            <strong>Expected Release:</strong>
+            @Model.ExpectedReleaseDate.ToString("MMMM dd, yyyy hh:mm tt")
+        </p>
+
+        <p>
+            <strong>Actual Release:</strong>
+
+            @if (Model.ActualReleaseDateTime.HasValue)
+            {
+                @Model.ActualReleaseDateTime.Value.ToString("MMMM dd, yyyy hh:mm tt")
+            }
+            else
+            {
+                <span>Not released yet</span>
+            }
+        </p>
+
+        <p>
+            <strong>Remarks:</strong>
+
+            @if (string.IsNullOrWhiteSpace(Model.Remarks))
+            {
+                <span>No remarks</span>
+            }
+            else
+            {
+                @Model.Remarks
+            }
+        </p>
+
+    </div>
+</div>
+
+<div class="mt-3">
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+    @if (Model.Status != "Released")
+    {
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Edit
+        </a>
+
+        <a asp-action="Release"
+           asp-route-id="@Model.Id"
+           class="btn btn-success">
+            Release
+        </a>
+    }
+
+</div>

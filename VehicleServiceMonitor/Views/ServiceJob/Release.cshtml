@@ -1,0 +1,73 @@
+﻿@model VehicleServiceMonitor.DTOs.ServiceJobReleaseDto
+
+@{
+    ViewData["Title"] = "Release Vehicle";
+}
+
+<h2>Release Vehicle</h2>
+
+<div class="alert alert-warning">
+    Confirm that the service is complete before releasing this vehicle.
+</div>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <p>
+            <strong>Service Number:</strong>
+            @Model.ServiceNumber
+        </p>
+
+        <p>
+            <strong>Customer:</strong>
+            @Model.CustomerName
+        </p>
+
+        <p>
+            <strong>Plate Number:</strong>
+            @Model.PlateNumber
+        </p>
+
+    </div>
+
+</div>
+
+<form asp-action="Release" method="post">
+
+    <input asp-for="Id"
+           type="hidden" />
+
+    <input asp-for="ServiceNumber"
+           type="hidden" />
+
+    <input asp-for="CustomerName"
+           type="hidden" />
+
+    <input asp-for="PlateNumber"
+           type="hidden" />
+
+    <div class="mb-3">
+
+        <label asp-for="ReleaseDateTime"
+               class="form-label"></label>
+
+        <input asp-for="ReleaseDateTime"
+               class="form-control" />
+
+        <span asp-validation-for="ReleaseDateTime"
+              class="text-danger"></span>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Confirm Release
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
